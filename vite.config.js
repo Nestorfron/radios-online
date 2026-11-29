@@ -2,20 +2,27 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react-swc'
 import { VitePWA } from 'vite-plugin-pwa'
 
-// https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
     react(),
     VitePWA({
+      strategies: "injectManifest",
+      injectManifest: {
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+      },
+      srcDir: 'src',                     
+      filename: 'sw.js',                  
       registerType: 'autoUpdate',
+    
       includeAssets: [
         'favicon.ico',
         'apple-touch-icon.png',
         'mask-icon.svg'
       ],
+    
       manifest: {
-        name: 'Libreta UY',
-        short_name: 'LibUy',
+        name: 'SGP2.0',
+        short_name: 'SGP2.0',
         description: 'Aplicación React con soporte PWA',
         theme_color: '#ffffff',
         background_color: '#ffffff',
@@ -40,7 +47,7 @@ export default defineConfig({
           }
         ]
       }
-    })
+    })    
   ],
   server: {
     proxy: {
