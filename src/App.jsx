@@ -127,6 +127,29 @@ export default function App() {
       <div className="sidebar-bottom"><div className="sidebar-note"><Headphones size={18}/><p>Tu música,<br/><strong>sin fronteras.</strong></p></div><span className="side-foot">RADIO ONLINE · 2026</span></div>
     </aside>
 
+
+<nav className="mobile-nav">
+  <button
+    className={view === 'discover' ? 'active' : ''}
+    onClick={() => setView('discover')}
+  >
+    <Globe2 size={20} />
+    <span>Explorar</span>
+  </button>
+
+  <button
+    className={view === 'favorites' ? 'active' : ''}
+    onClick={() => setView('favorites')}
+  >
+    <Heart size={20} />
+    <span>Favoritos</span>
+    {favorites.length > 0 && (
+      <small>{favorites.length}</small>
+    )}
+  </button>
+</nav>
+
+
     <main className="main-content">
       <header className="topbar">
         <div className="mobile-brand"><Radio size={20}/> onda<span>.</span></div>
