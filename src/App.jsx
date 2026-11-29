@@ -143,6 +143,102 @@ const URUGUAY_DIRECT = [
   }
 ]
 
+
+// RADIO BOB! - Alemania - Emisoras de rock
+const RADIO_BOB = [
+  {
+    stationuuid: 'bob-national',
+    name: 'RADIO BOB! Nacional',
+    country: 'Alemania',
+    countrycode: 'DE',
+    tags: 'rock classic rock hard rock',
+    favicon: '',
+    url: 'https://streams.radiobob.de/bob-national/mp3-192/mediaplayer',
+    bitrate: 192
+  },
+  {
+    stationuuid: 'bob-classic',
+    name: 'RADIO BOB! Classic Rock',
+    country: 'Alemania',
+    countrycode: 'DE',
+    tags: 'classic rock clásicos',
+    favicon: '',
+    url: 'https://streams.radiobob.de/bob-classicrock/mp3-192/mediaplayer',
+    bitrate: 192
+  },
+  {
+    stationuuid: 'bob-best',
+    name: 'RADIO BOB! Best of Rock',
+    country: 'Alemania',
+    countrycode: 'DE',
+    tags: 'rock best of rock',
+    favicon: '',
+    url: 'https://streams.radiobob.de/bob-bestofrock/mp3-192/mediaplayer',
+    bitrate: 192
+  },
+  {
+    stationuuid: 'bob-hard',
+    name: 'RADIO BOB! Hard Rock',
+    country: 'Alemania',
+    countrycode: 'DE',
+    tags: 'hard rock',
+    favicon: '',
+    url: 'https://streams.radiobob.de/bob-hardrock/mp3-192/mediaplayer',
+    bitrate: 192
+  },
+  {
+    stationuuid: 'bob-metal',
+    name: 'RADIO BOB! Metal',
+    country: 'Alemania',
+    countrycode: 'DE',
+    tags: 'heavy metal metal',
+    favicon: '',
+    url: 'https://streams.radiobob.de/bob-metal/mp3-192/mediaplayer',
+    bitrate: 192
+  },
+  {
+    stationuuid: 'bob-grunge',
+    name: 'RADIO BOB! Grunge',
+    country: 'Alemania',
+    countrycode: 'DE',
+    tags: 'grunge alternative rock',
+    favicon: '',
+    url: 'https://streams.radiobob.de/bob-grunge/mp3-192/mediaplayer',
+    bitrate: 192
+  },
+  {
+    stationuuid: 'bob-80s',
+    name: 'RADIO BOB! 80s Rock',
+    country: 'Alemania',
+    countrycode: 'DE',
+    tags: '80s rock classic rock',
+    favicon: '',
+    url: 'https://streams.radiobob.de/bob-80srock/mp3-192/mediaplayer',
+    bitrate: 192
+  },
+  {
+    stationuuid: 'bob-90s',
+    name: 'RADIO BOB! 90s Rock',
+    country: 'Alemania',
+    countrycode: 'DE',
+    tags: '90s rock alternative',
+    favicon: '',
+    url: 'https://streams.radiobob.de/bob-90srock/mp3-192/mediaplayer',
+    bitrate: 192
+  },
+  {
+    stationuuid: 'bob-punk',
+    name: 'RADIO BOB! Punk',
+    country: 'Alemania',
+    countrycode: 'DE',
+    tags: 'punk rock',
+    favicon: '',
+    url: 'https://streams.radiobob.de/bob-punk/mp3-192/mediaplayer',
+    bitrate: 192
+  }
+]
+
+
 function normalize(station) {
   return {
     ...station,
@@ -233,10 +329,11 @@ async function fetchFromRadioBrowser(path) {
 export default function App() {
   const [stations, setStations] = useState(() =>
     mergeStations(
-      readStationCache(),
-      URUGUAY_DIRECT,
-      FALLBACK
-    )
+  readStationCache(),
+  URUGUAY_DIRECT,
+  RADIO_BOB,
+  FALLBACK
+)
   )
 
   const [loading ] = useState(false)
@@ -298,11 +395,12 @@ export default function App() {
         .map(result => result.value)
 
       const combined = mergeStations(
-        ...downloaded,
-        readStationCache(),
-        URUGUAY_DIRECT,
-        FALLBACK
-      )
+  ...downloaded,
+  readStationCache(),
+  URUGUAY_DIRECT,
+  RADIO_BOB,
+  FALLBACK
+)
 
       if (combined.length > 0) {
         setStations(combined)
@@ -633,15 +731,16 @@ export default function App() {
               )}
             </div>
 
-            <select
-              value={country}
-              onChange={e => setCountry(e.target.value)}
-              aria-label="Filtrar por país"
-            >
-              <option value="all">Todos los países</option>
-              <option value="UY">Uruguay</option>
-              <option value="AR">Argentina</option>
-            </select>
+           <select
+  value={country}
+  onChange={e => setCountry(e.target.value)}
+  aria-label="Filtrar por país"
+>
+  <option value="all">Todos los países</option>
+  <option value="UY">Uruguay</option>
+  <option value="AR">Argentina</option>
+  <option value="DE">Alemania</option>
+</select>
           </div>
 
           <div className="category-row">
