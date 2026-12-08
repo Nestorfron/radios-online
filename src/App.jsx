@@ -140,9 +140,60 @@ const URUGUAY_DIRECT = [
     favicon: '',
     url: 'https://radiolatina.live:10849/',
     bitrate: 0
+  },
+  ]
+export const uruguayRadiosRetro = [
+  {
+    stationuuid: 'uy-fm-hit',
+    name: 'FM HIT 90.3',
+    country: 'Uruguay',
+    countrycode: 'UY',
+    tags: 'rock clásico 80s oldies pop',
+    favicon: '',
+    url: 'https://hit-1.nty.uy/stream',
+    bitrate: 128
+  },
+  {
+    stationuuid: 'uy-retro-music',
+    name: 'Retro Music Uruguay',
+    country: 'Uruguay',
+    countrycode: 'UY',
+    tags: 'retro 70s 80s 90s clásicos pop rock',
+    favicon: '',
+    url: 'https://retroleo-zikoxweb.radioca.st/',
+    bitrate: 128
+  },
+  {
+    stationuuid: 'uy-nostalgie',
+    name: 'Nostalgie Radio Show',
+    country: 'Uruguay',
+    countrycode: 'UY',
+    tags: 'nostalgia clásicos 70s 80s 90s rock pop',
+    favicon: '',
+    url: 'http://opportunity.shoutca.st:8175/;',
+    bitrate: 128
+  },
+  {
+    stationuuid: 'uy-radio-norte',
+    name: 'Radio Norte Uy',
+    country: 'Uruguay',
+    countrycode: 'UY',
+    tags: 'rock español brasileño 80s 90s retro',
+    favicon: '',
+    url: 'https://s2.servicioderadio.com/8580/stream',
+    bitrate: 128
+  },
+  {
+    stationuuid: 'uy-planeta',
+    name: 'Radio Planeta UY',
+    country: 'Uruguay',
+    countrycode: 'UY',
+    tags: 'retro 80s 90s dance pop rock',
+    favicon: '',
+    url: 'https://stream.zeno.fm/9y3dskfdwnhvv',
+    bitrate: 128
   }
-]
-
+];
 
 // RADIO BOB! - Alemania - Emisoras de rock
 const RADIO_BOB = [
@@ -331,6 +382,7 @@ export default function App() {
     mergeStations(
   readStationCache(),
   URUGUAY_DIRECT,
+  uruguayRadiosRetro,
   RADIO_BOB,
   FALLBACK
 )
@@ -398,6 +450,7 @@ export default function App() {
   ...downloaded,
   readStationCache(),
   URUGUAY_DIRECT,
+  uruguayRadiosRetro,
   RADIO_BOB,
   FALLBACK
 )

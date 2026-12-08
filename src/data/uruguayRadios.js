@@ -73,3 +73,51 @@ export const uruguayRadios = [
     streamUrl: "https://radiolatina.live:10849/",
   },
 ];
+
+export const uruguayRadiosRetro = [
+  {
+    id: "fm-hit",
+    name: "FM HIT",
+    frequency: "90.3 FM",
+    country: "Uruguay",
+    genre: "Rock clásico / 80s",
+    streamUrl: null,
+    listenUrl: "https://fmhit.uy/",
+  },
+  {
+    id: "retro-music",
+    name: "Retro Music Uruguay",
+    frequency: "Online",
+    country: "Uruguay",
+    genre: "Retro / 70s / 80s / 90s",
+    streamUrl: null,
+    listenUrl: "https://emisoras.com.uy/500-retro-music-uruguay.html",
+  },
+  {
+    id: "nostalgie",
+    name: "Nostalgie Radio Show",
+    frequency: "Online",
+    country: "Uruguay",
+    genre: "Rock / Pop / Clásicos",
+    streamUrl: null,
+    listenUrl: "https://www.nostalgieradioshow.com/",
+  },
+  {
+    id: "radio-norte",
+    name: "Radio Norte Uy",
+    frequency: "Online",
+    country: "Uruguay",
+    genre: "Rock / Retro",
+    streamUrl: null,
+    listenUrl: "https://radionorteuy.radiostream321.com/",
+  },
+  {
+    id: "planeta-uy",
+    name: "Radio Planeta UY",
+    frequency: "Online",
+    country: "Uruguay",
+    genre: "Retro / Pop / Rock",
+    streamUrl: null,
+    listenUrl: "https://radoxo.com/uruguay/radio-planeta-uy",
+  },
+];
